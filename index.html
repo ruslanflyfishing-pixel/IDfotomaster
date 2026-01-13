@@ -22,6 +22,10 @@
             color: #ecfdf5; /* Emerald 50 */
             -webkit-tap-highlight-color: transparent;
             overscroll-behavior-y: contain;
+            margin: 0;
+        }
+        #root {
+            min-height: 100vh;
         }
         .scrollbar-hide::-webkit-scrollbar {
             display: none;
@@ -44,6 +48,11 @@
 </head>
 <body>
     <div id="root"></div>
+    <script>
+        // Shim for process.env to prevent ReferenceError in browser
+        window.process = window.process || { env: {} };
+    </script>
+    <script type="module" src="./index.tsx"></script>
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {

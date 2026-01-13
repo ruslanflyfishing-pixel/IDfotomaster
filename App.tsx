@@ -4,9 +4,9 @@ import {
   PaperSize, 
   PhotoPreset, 
   PHOTO_PRESETS, 
-} from './types';
-import { processIdPhoto } from './services/geminiService';
-import LayoutPreview from './components/LayoutPreview';
+} from './types.ts';
+import { processIdPhoto } from './services/geminiService.ts';
+import LayoutPreview from './components/LayoutPreview.tsx';
 
 const OUTFITS = [
   { id: 'none', label: 'Без изменений', prompt: '' },
@@ -111,7 +111,6 @@ const App: React.FC = () => {
         let sx, sy, sw, sh;
 
         // Apply zoom to the source crop logic
-        // zoom 1 = fill exactly, zoom > 1 = crop closer
         const effectiveZoom = zoom;
 
         if (sAspectRatio > tAspectRatio) {
@@ -213,7 +212,6 @@ const App: React.FC = () => {
 
   return (
     <div className="min-h-screen pb-48 max-w-2xl mx-auto flex flex-col bg-emerald-950 font-sans text-emerald-50">
-      {/* Header */}
       <header className="p-5 sticky top-0 bg-emerald-950/95 backdrop-blur-xl z-50 flex items-center justify-between border-b border-emerald-900 shadow-2xl">
         <div className="flex items-center gap-2">
             <div className="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center font-black text-emerald-950">ID</div>
@@ -266,7 +264,6 @@ const App: React.FC = () => {
           </div>
         ) : (
           <div className="space-y-8 animate-fadeIn">
-            {/* Editor Image Preview */}
             {!showPrintLayout ? (
               <div className="space-y-6">
                 <div className="space-y-4">
@@ -309,7 +306,6 @@ const App: React.FC = () => {
                     </button>
                   </div>
 
-                  {/* Zoom Slider */}
                   {!processedImage && (
                     <div className="max-w-[380px] mx-auto space-y-2">
                        <div className="flex justify-between items-center px-1">
@@ -330,7 +326,6 @@ const App: React.FC = () => {
                 </div>
 
                 <div className="space-y-8">
-                  {/* Outfits Selection */}
                   <div className="space-y-3">
                     <label className="text-xs font-black uppercase tracking-[0.2em] text-emerald-500 ml-1">Одежда (ИИ)</label>
                     <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
@@ -446,7 +441,6 @@ const App: React.FC = () => {
         )}
       </main>
 
-      {/* Floating Control Bar */}
       {processedImage && (
         <div className="fixed bottom-0 left-0 right-0 p-6 bg-emerald-950/95 backdrop-blur-3xl border-t border-emerald-900 flex flex-col gap-4 max-w-2xl mx-auto shadow-[0_-15px_60px_rgba(0,0,0,0.6)] z-[100]">
           {showPrintLayout ? (
